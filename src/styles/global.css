@@ -1,0 +1,302 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+  font-family: 'Inter', sans-serif;
+  color: #e5e7eb;
+  background: #09090b;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-width: 1000px;
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+button, input, textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.app {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: #09090b;
+}
+
+.topbar {
+  height: 58px;
+  flex-shrink: 0;
+  border-bottom: 1px solid #252529;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
+}
+
+.brand {
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: -1px;
+  color: white;
+}
+
+.brand span {
+  color: #8b7cff;
+}
+
+.topbar-center {
+  color: #a1a1aa;
+  font-size: 12px;
+}
+
+.topbar-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.btn {
+  background: #18181b;
+  color: #e4e4e7;
+  border: 1px solid #303036;
+  padding: 8px 13px;
+  border-radius: 7px;
+  font-size: 12px;
+}
+
+.btn.primary {
+  background: #7562ed;
+  border-color: #7562ed;
+  color: white;
+}
+
+.workspace {
+  display: grid;
+  grid-template-columns: 230px minmax(0, 1fr) 260px;
+  flex: 1;
+  min-height: 0;
+}
+
+.panel {
+  background: #101013;
+  border-right: 1px solid #252529;
+  overflow: auto;
+}
+
+.panel.right {
+  border-right: none;
+  border-left: 1px solid #252529;
+}
+
+.panel-header {
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 15px;
+  border-bottom: 1px solid #252529;
+  font-size: 11px;
+  font-weight: 600;
+  color: #a1a1aa;
+  letter-spacing: 0.6px;
+}
+
+.panel-content {
+  padding: 14px;
+}
+
+.section-label {
+  font-size: 10px;
+  color: #71717a;
+  margin: 16px 0 10px;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+}
+
+.object-item {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 9px;
+  border-radius: 6px;
+  font-size: 12px;
+  color: #c4c4cc;
+  cursor: pointer;
+}
+
+.object-item:hover,
+.object-item.active {
+  background: #27223e;
+  color: #c5baff;
+}
+
+.viewport {
+  position: relative;
+  min-width: 0;
+  background: #17171c;
+  overflow: hidden;
+}
+
+.viewport-label {
+  position: absolute;
+  top: 15px;
+  left: 16px;
+  z-index: 2;
+  font-size: 11px;
+  color: #a1a1aa;
+  pointer-events: none;
+}
+
+.viewport canvas {
+  display: block;
+}
+
+.field {
+  margin-bottom: 17px;
+}
+
+.field label {
+  display: block;
+  color: #a1a1aa;
+  font-size: 11px;
+  margin-bottom: 7px;
+}
+
+.field input {
+  width: 100%;
+  padding: 9px;
+  background: #1c1c21;
+  color: white;
+  border: 1px solid #34343b;
+  border-radius: 5px;
+  outline: none;
+  font-size: 12px;
+}
+
+.field input:focus {
+  border-color: #7562ed;
+}
+
+.ai-panel {
+  min-height: 170px;
+  flex-shrink: 0;
+  border-top: 1px solid #29292f;
+  background: #101013;
+  padding: 15px 22px;
+}
+
+.ai-heading {
+  font-size: 12px;
+  margin-bottom: 12px;
+  color: #c4baff;
+  font-weight: 600;
+}
+
+.prompt-box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: 950px;
+  margin: auto;
+  background: #1b1b20;
+  border: 1px solid #38383f;
+  padding: 8px 10px;
+  border-radius: 10px;
+}
+
+.prompt-box input {
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+  color: white;
+  border: none;
+  outline: none;
+  padding: 8px;
+  font-size: 12px;
+}
+
+.prompt-box input::placeholder {
+  color: #71717a;
+}
+
+.status {
+  color: #71717a;
+  font-size: 10px;
+  margin-top: 10px;
+  text-align: center;
+}
+
+
+
+/* Milestone 2: Interactive editor */
+
+.add-object-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px;
+}
+
+.add-object-grid .btn {
+  padding: 9px 5px;
+  font-size: 11px;
+}
+
+.transform-tools {
+  display: flex;
+  gap: 4px;
+  padding: 3px;
+  border: 1px solid #303036;
+  border-radius: 8px;
+  background: #141418;
+}
+
+.tool-btn {
+  border: none;
+  padding: 7px 10px;
+}
+
+.tool-btn.active {
+  background: #7562ed;
+  color: white;
+}
+
+.object-item {
+  user-select: none;
+}
+
+.delete-btn {
+  width: 100%;
+  border-color: #713737;
+  color: #f87171;
+}
+
+.delete-btn:hover:not(:disabled) {
+  background: #3b2020;
+}
+
+.delete-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.empty-selection {
+  font-size: 12px;
+  line-height: 1.6;
+  color: #71717a;
+}
+
+.panel-content {
+  padding-bottom: 25px;
+}

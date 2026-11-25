@@ -1,0 +1,21 @@
+
+export type SceneObjectType = 'box' | 'sphere' | 'cone';
+
+export interface SceneSpecObject {
+  id: string;
+  name: string;
+  type: SceneObjectType;
+  position: [number, number, number];
+  rotation: [number, number, number];
+  scale: [number, number, number];
+  color: string;
+}
+
+export interface SceneSpec {
+  version: '1.0';
+  scene: {
+    name: string;
+    backgroundColor: string;
+  };
+  objects: SceneSpecObject[];
+}
