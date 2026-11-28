@@ -4,20 +4,23 @@ import Sidebar from './components/layout/Sidebar';
 import Inspector from './components/layout/Inspector';
 import Viewport from './components/viewport/Viewport';
 import PromptPanel from './components/ai/PromptPanel';
+import { useEditorStore } from './stores/editorStore';
 import './styles/global.css';
 
 export default function App() {
+  const isPreviewMode = useEditorStore((s) => s.isPreviewMode);
+
   return (
     <main className="app">
-      <Topbar />
+      {!isPreviewMode && <Topbar />}
 
-      <section className="workspace">
-        <Sidebar />
+      <section className={`workspace ${isPreviewMode ? 'preview-mode' : ''}`}>
+        {!isPreviewMode && <Sidebar />}
         <Viewport />
-        <Inspector />
+        {!isPreviewMode && <Inspector />}
       </section>
 
-      <PromptPanel />
+      {!isPreviewMode && <PromptPanel />}
     </main>
   );
 }

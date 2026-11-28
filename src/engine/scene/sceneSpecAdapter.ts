@@ -1,11 +1,6 @@
-
 import { sceneSpecSchema } from './sceneSpec.schema';
 import type { SceneSpec } from './sceneSpec';
-
-import {
-  useEditorStore,
-  type SceneObject,
-} from '../../stores/editorStore';
+import { useEditorStore, type SceneObject } from '../../stores/editorStore';
 
 export function loadSceneSpec(input: unknown) {
   const result = sceneSpecSchema.safeParse(input);
@@ -26,12 +21,16 @@ export function loadSceneSpec(input: unknown) {
 
   const objects: SceneObject[] = spec.objects.map((object) => ({
     ...object,
+    visible: object.visible ?? true,
+    roughness: object.roughness ?? 0.4,
+    metalness: object.metalness ?? 0.15,
+    wireframe: object.wireframe ?? false,
   }));
 
   useEditorStore.getState().replaceScene(
     objects,
     spec.scene.name,
-    spec.scene.backgroundColor
+    spec.scene.backgroundColor,
   );
 
   return {
@@ -51,10 +50,17 @@ export function exportSceneSpec(): SceneSpec {
       backgroundColor: state.backgroundColor,
     },
     objects: state.objects.map((object) => ({
-      ...object,
+      id: object.id,
+      name: object.name,
+      type: object.type,
       position: [...object.position] as [number, number, number],
       rotation: [...object.rotation] as [number, number, number],
       scale: [...object.scale] as [number, number, number],
+      color: object.color,
+      visible: object.visible,
+      roughness: object.roughness,
+      metalness: object.metalness,
+      wireframe: object.wireframe,
     })),
   };
 }

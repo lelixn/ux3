@@ -1,14 +1,11 @@
-
 import type { SceneSpec } from './sceneSpec';
 
 export const futuristicCityScene: SceneSpec = {
   version: '1.0',
-
   scene: {
     name: 'Futuristic City',
     backgroundColor: '#101722',
   },
-
   objects: [
     {
       id: 'city-ground',
@@ -18,6 +15,7 @@ export const futuristicCityScene: SceneSpec = {
       rotation: [0, 0, 0],
       scale: [12, 0.3, 12],
       color: '#303b4b',
+      visible: true,
     },
     {
       id: 'building-one',
@@ -27,6 +25,7 @@ export const futuristicCityScene: SceneSpec = {
       rotation: [0, 0, 0],
       scale: [2, 4, 2],
       color: '#5477a6',
+      visible: true,
     },
     {
       id: 'building-two',
@@ -36,6 +35,7 @@ export const futuristicCityScene: SceneSpec = {
       rotation: [0, 0, 0],
       scale: [2.5, 6, 2],
       color: '#7866ee',
+      visible: true,
     },
     {
       id: 'building-three',
@@ -45,6 +45,7 @@ export const futuristicCityScene: SceneSpec = {
       rotation: [0, 0, 0],
       scale: [2, 3, 2],
       color: '#24b8a5',
+      visible: true,
     },
     {
       id: 'city-sphere',
@@ -54,6 +55,7 @@ export const futuristicCityScene: SceneSpec = {
       rotation: [0, 0, 0],
       scale: [1, 1, 1],
       color: '#e6a34b',
+      visible: true,
     },
     {
       id: 'city-cone',
@@ -63,6 +65,7 @@ export const futuristicCityScene: SceneSpec = {
       rotation: [0, 0, 0],
       scale: [0.7, 1, 0.7],
       color: '#f472b6',
+      visible: true,
     },
   ],
 };

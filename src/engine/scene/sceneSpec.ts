@@ -1,4 +1,3 @@
-
 export type SceneObjectType = 'box' | 'sphere' | 'cone';
 
 export interface SceneSpecObject {
@@ -9,6 +8,10 @@ export interface SceneSpecObject {
   rotation: [number, number, number];
   scale: [number, number, number];
   color: string;
+  visible?: boolean;
+  roughness?: number;
+  metalness?: number;
+  wireframe?: boolean;
 }
 
 export interface SceneSpec {
@@ -18,4 +21,5 @@ export interface SceneSpec {
     backgroundColor: string;
   };
   objects: SceneSpecObject[];
+  _savedAt?: string;
 }
